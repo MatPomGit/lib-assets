@@ -1,15 +1,16 @@
-# Runbook uruchomienia i wydania biblioteki
+# Obsługa
 
-**Stan: NOT_CONFIGURED.** Szablon nie ma produkcyjnego runtime, pakietu ani aktywnego wsparcia.
+1. Zaimportuj lokalny model do Unity. Umieść własne modele oraz tekstury w Assets/ModelInbox albo wybierz pliki i foldery Project.
+2. Tools > Assets > Prepare Inbox lub Prepare Selection.
+3. W Assets/PreparedModels/GUID/hash/ sprawdź Model.prefab oraz intake.json. Model.prefab zawiera neutralny korzeń z niezmienionym wizualnym modelem. Przeczytaj ostrzeżenia i wykonaj kontrolę z [standardu](models.md). Nie edytuj kanonicznego wyniku jako własnego źródła; dla ręcznej pracy stwórz wariant poza katalogiem.
+4. Ponów polecenie: zgodna para jest pomijana. Po zmianie źródła otrzymasz nowy katalog. Wynik uszkodzony lub niekompletny jest blokowany do sprawdzenia; brak automatycznego usuwania.
 
-Po pierwszej implementacji zapisz zweryfikowane polecenia budowania, instalacji w czystym środowisku, testów API, diagnostyki, rollbacku i odtwarzania wersji. Opisz SHA źródeł, narzędzia, lockfile, hash wynikowego artefaktu i uprawnienia. Bez sekretów, prywatnych logów i rzeczywistych danych osób badanych.
+Windows (PowerShell, dostosuj ścieżki):
+```powershell
+& $UnityExe -batchmode -quit -projectPath $ProjectPath -executeMethod MatPom.Assets.Editor.ModelIntake.PrepareInbox -logFile $LogPath
+if ($LASTEXITCODE -ne 0) { throw "Model intake failed" }
+```
 
-Rozdziel: walidację statyczną, build, test artefaktu, wydanie, publikację do registry i instalację konsumenta. Każdy etap ma własne dowody. `NOT_RUN` i `NOT_RELEASED` nie oznaczają `PASS`.
+Odbiór: czysty import pakietu, EditMode, neutralny model OBJ, dwa wywołania (pierwsze tworzy, drugie pomija), weryfikacja niezmienionego źródła; zniekształcenie raportu blokuje nadpisanie. Odbiór docelowej sceny konsumenta osobno. Unity NOT_RUN.
 
-Zobacz [instalację](installation.md), [release](releases.md), [kompatybilność](compatibility.md) i [supply-chain](security/supply-chain.md).
-
-## Administracyjna bramka `main`
-
-Stan stwierdzony 2026-11-20: aktywny ruleset `27652859` zawierał jedynie `deletion` i `non_fast_forward` oraz `bypass_mode: always`. Nie wymuszał zatwierdzonego PR ani obowiązkowego CI. Dokumentacja i zielone testy nie zmieniają konfiguracji GitHub.
-
-Przed wydaniem wymagaj `Require a pull request before merging`, niezależnego `APPROVED` i `Require status checks to pass` dla sprawdzonego joba `validate` (workflow `Scaffold CI`). Ustal poprawną tożsamość źródła checka, ogranicz bypass i bezpośrednie zapisy do `main` oraz przetestuj odmowę merge bez recenzji. W repo prywatnym `validate` może być pominięty; zapewnij uprawnioną kontrolę exact SHA zamiast traktować `SKIPPED` jako dowód. Do czasu faktycznego wdrożenia bramki obowiązuje `GATE_UNENFORCED / HOLD`.
+Wycofanie: przypnij wcześniejszy SHA w manifest projektu, nie kasując zasobów automatycznie. Wydanie wymaga oddzielnej zgody.

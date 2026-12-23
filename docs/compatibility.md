@@ -1,9 +1,9 @@
-# Macierz zgodności
+# Zgodność
 
-Dokumentuj tylko testy **rzeczywiście wykonane**. Rozdziel `SUPPORTED`, `EXPERIMENTAL`, `UNSUPPORTED`, `NOT_RUN`.
+| Środowisko | Status |
+| --- | --- |
+| Unity Editor 6000.7 / Windows  | NOT_RUN |
+| Import FBX, OBJ i materiały użytkownika | NOT_RUN |
+| Inne wersje Unity i platformy Player | poza zakresem walidacji |
 
-| Środowisko | Wersja | Test / artefakt | Status |
-| --- | --- | --- | --- |
-| REPLACE_PLATFORM | REPLACE_VERSION | brak | NOT_RUN |
-
-Uwzględnij OS, runtime, urządzenie, GPU/CPU, Unity URP/HDRP, Web i Android, jeżeli dotyczą.
+Pakiet nie ma modułu runtime. Nie zależy od Recorder, URP ani Timeline. Zgodność wariantów modelu ze sceną odbiorcy wymaga osobnego sprawdzenia. 

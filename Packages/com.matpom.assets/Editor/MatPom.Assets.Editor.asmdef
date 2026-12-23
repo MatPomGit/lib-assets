@@ -1,0 +1,7 @@
+{
+  "name": "MatPom.Assets.Editor",
+  "rootNamespace": "MatPom.Assets.Editor",
+  "includePlatforms": [
+    "Editor"
+  ]
+}

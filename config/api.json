@@ -1,11 +1,24 @@
 {
   "schema_version": 1,
-  "name": "REPLACE_PACKAGE_ID",
+  "name": "com.matpom.assets",
   "api_version": "0.1.0",
   "stability": "experimental",
-  "public_entrypoints": [],
-  "serialization_contracts": [],
+  "public_entrypoints": [
+    "MatPom.Assets.Editor.ModelIntake.Inbox",
+    "MatPom.Assets.Editor.ModelIntake.Output",
+    "MatPom.Assets.Editor.ModelIntake.Prepare",
+    "MatPom.Assets.Editor.ModelIntake.PrepareInbox",
+    "MatPom.Assets.Editor.ModelIntake.PrepareSelection",
+    "MatPom.Assets.Editor.ModelIntake.FindModels",
+    "MatPom.Assets.Editor.ModelIntake.SuggestCategory",
+    "MatPom.Assets.Editor.ModelIntake.Report"
+  ],
+  "serialization_contracts": [
+    "intake.json schema 1 with source and prefab dependency hashes"
+  ],
   "breaking_change_policy": "major_version_with_migration_guide",
   "deprecation_policy": "documented_before_removal",
-  "runtime_requirements": []
+  "runtime_requirements": [
+    "Unity Editor 6000.7"
+  ]
 }

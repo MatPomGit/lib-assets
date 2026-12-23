@@ -1,23 +1,7 @@
-# Architektura biblioteki
+# Architektura
 
-**Status:** szablon nie zawiera gotowego produktu. Identyfikatory i komponenty należy zdefiniować przed implementacją.
+Pakiet Unity Package Manager (`Packages/com.matpom.assets`) jest jedynym właścicielem implementacji. Brak modułu Runtime i dodatkowych pakietów. Jeden moduł edytora (ModelIntake) wykorzystuje ModelImporter i AssetDatabase, buduje prefab z zachowanym modelem w scenie podglądowej oraz raport bez edycji źródeł.
 
-- **Source of truth:** to repozytorium jest jedynym właścicielem kodu i publicznego kontraktu.
-- **Upstream:** zależności przypięte do wersji i SHA/digest; aktualność sprawdzana przez Research Autopilot.
-- **Downstream:** `msc-*` i inne narzędzia odwołują się do wydania lub ustalonego SHA, nie kopiują źródeł.
-- **Boundary:** adaptery sprzętowe, rendering i I/O oddzielone od logiki domenowej, gdy dotyczy.
-- **Reproduce:** zdefiniowany lockfile, wersje zależności i parametry.
-- **Audit live:** odczyt aktualnego HEAD i porównanie z przypiętym SHA. Zmiany via PR, bez cichego nadpisywania.
+Przepływ: wybrane źródła → wykrycie importera → odczyt metadanych i geometrii → wrapper prefab → intake.json. Katalog wyniku zawiera GUID źródła i hash zależności. Idempotencja weryfikuje powiązanie raportu z prefabem i jego hash; zmienionych wyników nie nadpisujemy.
 
-Pełne kontrakty i macierz środowisk opisano w `docs/` i `config/component.json`.
-
-
-## Dokumentacja rozwijanej biblioteki
-
-Po powstaniu kodu opisz **realne** moduły, publiczne API, wersje ABI, granice I/O i adaptery w [components](docs/architecture/components.md), [data-flow](docs/architecture/data-flow.md) i [distribution](docs/architecture/distribution.md). [ADR](docs/adr/README.md) zapisują uzasadnienia decyzji, a [model zagrożeń](docs/security/threat-model.md) rzeczywiste ryzyka i dowody ich kontroli.
-
-Publikacja dokumentacji jako GitHub Pages korzysta **wyłącznie** z `site/`, nigdy z `docs/` ([polityka](docs/pages.md)). Brak wdrożonej funkcji oznacza stan `NOT_IMPLEMENTED`, a nie domyślny `PASS`.
-
-## Minimalny opis docelowy
-
-Utrzymuj zwięzły opis celu i granic, tabelę rzeczywistych modułów z lokalizacją w `src/`, publiczne API i zależności, prosty diagram przepływu (tekst lub Mermaid), obsługiwane środowiska, dystrybucję i ograniczenia. Rozdziel plan od implementacji i odsyłaj do szczegółów w `docs/architecture/` oraz ADR. Przy zmianie architektury aktualizuj dokument w tym samym PR i wskazuj testy weryfikujące kontrakty. Nie twórz abstrakcji ani warstw bez potrzeby. Limit: 12 000 znaków Unicode.
+[Podział](docs/architecture/components.md), [przepływ](docs/architecture/data-flow.md), [dystrybucja](docs/architecture/distribution.md), [kontrakty](docs/contracts.md). Import w Unity i testy konsumenta pozostają NOT_RUN.

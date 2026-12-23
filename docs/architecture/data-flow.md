@@ -1,9 +1,3 @@
-# Przepływy danych i granice zaufania
+# Dane
 
-**Stan: NOT_ASSESSED.** Szablon nie wykonuje produkcyjnego przetwarzania.
-
-Dla każdego zaimplementowanego przepływu zapisz źródło (API, plik, sieć, urządzenie), typ i jednostkę, walidację danych, granice zaufania, transport, serializację, uprawnienia, odbiorcę i retencję. Rozróżniaj dane syntetyczne, pomiar rzeczywisty i zweryfikowany sprzętowo.
-
-Nie wnioskuj o bezpieczeństwie tylko z istnienia schematu API. Każda nowa integracja wymaga dowodu testowego i aktualizacji [modelu zagrożeń](../security/threat-model.md). Dane osób badanych i sekrety pozostają poza publicznym repo oraz Pages.
-
-Źródła: [API](../contracts.md), [prywatność](../privacy.md), [ADR](../adr/0002-security-boundaries.md).
+Wejście: aktywa już zaimportowane przez ModelImporter, znajdujące się w Assets. Brak automatycznej zmiany importera i przekształcenia geometrii. Wrapper w scenie podglądowej zapisuje referencję do modelu, a nie niezależną kopię źródła. Wynik: Model.prefab oraz intake.json pod Assets/PreparedModels/GUID/hash. Po zmianie źródła powstaje nowy wariant; hash zależności prefabu pozwala wykryć jego modyfikację. Nie jest to kryptograficzny podpis ani niezależna weryfikacja modelu. Pliki nie są wysyłane, udostępniane lub publikowane przez bibliotekę.
