@@ -57,6 +57,33 @@ namespace MatPom.Assets.Editor.Tests
         }
 
         [Test]
+        public void DemoProducesReusablePrefabAndNeverOverwritesSource()
+        {
+            var folder = ModelIntake.Inbox + "/Test-" + Guid.NewGuid().ToString("N");
+            var source = folder + "/Plinth.obj";
+            string guid = null;
+            try
+            {
+                var prefabPath = ModelIntake.PrepareDemoAsset(folder);
+                guid = AssetDatabase.AssetPathToGUID(source);
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+                Assert.IsNotNull(prefab);
+                Assert.Greater(prefab.GetComponentsInChildren<Renderer>(true).Length, 0);
+                Assert.AreEqual(prefabPath, ModelIntake.PrepareDemoAsset(folder));
+                var edited = File.ReadAllText(source) + "\n# edited\n";
+                File.WriteAllText(source, edited);
+                Assert.Throws<IOException>(() => ModelIntake.PrepareDemoAsset(folder));
+                Assert.AreEqual(edited, File.ReadAllText(source));
+                Assert.Throws<ArgumentException>(() => ModelIntake.PrepareDemoAsset("Assets/Other"));
+            }
+            finally
+            {
+                if (!string.IsNullOrEmpty(guid)) AssetDatabase.DeleteAsset(ModelIntake.Output + "/" + guid);
+                AssetDatabase.DeleteAsset(folder);
+            }
+        }
+
+        [Test]
         public void RejectsNonModelPaths()
         {
             Assert.Throws<ArgumentException>(() => ModelIntake.Prepare("Packages/non-model.prefab"));
