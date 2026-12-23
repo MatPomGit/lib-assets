@@ -42,6 +42,45 @@ namespace MatPom.Assets.Editor
             Run(new[] { Inbox });
         }
 
+
+        // Original neutral decorative plinth, supplied as OBJ to exercise real importer.
+        const string DemoGeometry = "o StudioPlinth\n" +
+            "v -0.5 0 -0.5\nv 0.5 0 -0.5\nv 0.5 0 0.5\nv -0.5 0 0.5\n" +
+            "v -0.42 0.35 -0.42\nv 0.42 0.35 -0.42\nv 0.42 0.35 0.42\nv -0.42 0.35 0.42\n" +
+            "f 1 2 3\nf 1 3 4\nf 5 7 6\nf 5 8 7\n" +
+            "f 1 5 6\nf 1 6 2\nf 2 6 7\nf 2 7 3\n" +
+            "f 3 7 8\nf 3 8 4\nf 4 8 5\nf 4 5 1\n";
+
+        [MenuItem("Tools/Assets/Prepare Demo")]
+        public static void PrepareDemo()
+        {
+            Debug.Log("[Asset Demo] " + PrepareDemoAsset());
+        }
+
+        public static string PrepareDemoAsset(string demoFolder = Inbox + "/MatPomDemo")
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Prepare the demo in Edit Mode.");
+            if (string.IsNullOrEmpty(demoFolder) || !demoFolder.StartsWith(Inbox + "/", StringComparison.Ordinal) ||
+                demoFolder.Split('/').Any(s => string.IsNullOrEmpty(s) || s == "." || s == "..") ||
+                demoFolder.Contains("\\"))
+                throw new ArgumentException("Choose a local demo folder under Assets/ModelInbox.");
+            EnsureFolder(demoFolder);
+            var source = demoFolder + "/Plinth.obj";
+            if (!File.Exists(source))
+            {
+                using (var stream = new FileStream(source, FileMode.CreateNew, FileAccess.Write))
+                using (var writer = new StreamWriter(stream)) writer.Write(DemoGeometry);
+            }
+            else if (!string.Equals(File.ReadAllText(source), DemoGeometry, StringComparison.Ordinal))
+                throw new IOException("Demo source differs; choose another folder without overwriting.");
+            AssetDatabase.ImportAsset(source, ImportAssetOptions.ForceSynchronousImport);
+            Prepare(source);
+            var guid = AssetDatabase.AssetPathToGUID(source);
+            var hash = AssetDatabase.GetAssetDependencyHash(source).ToString();
+            return Output + "/" + guid + "/" + hash + "/Model.prefab";
+        }
+
         public static string[] FindModels(IEnumerable<string> paths)
         {
             var candidates = new HashSet<string>(StringComparer.Ordinal);

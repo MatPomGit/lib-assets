@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "com.matpom.assets",
-  "api_version": "0.1.0",
+  "api_version": "0.2.0",
   "stability": "experimental",
   "public_entrypoints": [
     "MatPom.Assets.Editor.ModelIntake.Inbox",
@@ -11,7 +11,9 @@
     "MatPom.Assets.Editor.ModelIntake.PrepareSelection",
     "MatPom.Assets.Editor.ModelIntake.FindModels",
     "MatPom.Assets.Editor.ModelIntake.SuggestCategory",
-    "MatPom.Assets.Editor.ModelIntake.Report"
+    "MatPom.Assets.Editor.ModelIntake.Report",
+    "MatPom.Assets.Editor.ModelIntake.PrepareDemo",
+    "MatPom.Assets.Editor.ModelIntake.PrepareDemoAsset"
   ],
   "serialization_contracts": [
     "intake.json schema 1 with source and prefab dependency hashes"

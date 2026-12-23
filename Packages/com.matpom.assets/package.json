@@ -1,6 +1,6 @@
 {
   "name": "com.matpom.assets",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "MatPom Assets",
   "description": "Non-destructive imported 3D model intake and inventory for Unity Editor.",
   "unity": "6000.7",

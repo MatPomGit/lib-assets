@@ -14,3 +14,7 @@ if ($LASTEXITCODE -ne 0) { throw "Model intake failed" }
 Odbiór: czysty import pakietu, EditMode, neutralny model OBJ, dwa wywołania (pierwsze tworzy, drugie pomija), weryfikacja niezmienionego źródła; zniekształcenie raportu blokuje nadpisanie. Odbiór docelowej sceny konsumenta osobno. Unity NOT_RUN.
 
 Wycofanie: przypnij wcześniejszy SHA w manifest projektu, nie kasując zasobów automatycznie. Wydanie wymaga oddzielnej zgody.
+
+## Przykład bez pobierania modeli
+
+Tools > Assets > Prepare Demo albo `-executeMethod MatPom.Assets.Editor.ModelIntake.PrepareDemo` tworzy plintę w Assets/ModelInbox/MatPomDemo/Plinth.obj, a standardowy importer przygotowuje prefab i raport. Ścieżka prefabu jest w logu; przeciągnij go do sceny i przypisz własny materiał. Ponowienie używa zgodnego źródła i wyniku, rozbieżności blokują nadpisanie.

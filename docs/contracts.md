@@ -9,3 +9,5 @@
 - `SuggestCategory(renderers, clips)`: REVIEW (brak rendererów), ANIMATED (klipy), STATIC_CANDIDATE. Klasyfikacja orientacyjna.
 
 Raport schema 1: sourcePath, sourceGuid, dependencyHash, suggestedCategory, prefabPath, prefabDependencyHash; liczniki renderers, meshes, clips, lodGroups, missingMaterials; triangleIndices (suma indeksów topologii Triangles unikalnych siatek), configuredScale, usesFileScale, boundsCenter/boundsSize, clipNames, warnings. Bounds w jednostkach Unity, nie niezależny dowód skali. [Standard zasobów](models.md). 
+
+`PrepareDemo()` tworzy przykład lokalny i loguje prefab. `PrepareDemoAsset(demoFolder)` zwraca ścieżkę gotowego prefabu; domyślnie źródło jest w Assets/ModelInbox/MatPomDemo. Inne podfoldery Inbox dozwolone. Niezgodne źródło pozostaje nietknięte. Demo korzysta z istniejącego Prepare, bez nowego importera.

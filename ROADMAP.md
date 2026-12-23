@@ -49,3 +49,5 @@ Zaznacz `[x]` wyłącznie po potwierdzeniu kryterium, dodając na końcu ` | evi
 ## Najbliższe prace
 
 M2–M3: odbiór importu Unity 6.7, test neutralnego modelu OBJ i kontrola niezmienionych źródeł. M4–M5: import FBX, test odbiorcy unity-studio, audyt licencji. M6–M7: niezależny review, dopiero potem autoryzowane wydanie. Testy Unity oczekują na wykonanie; brak dowodów nie oznacza realizacji kryteriów.
+
+Odbiór przykładu: Prepare Demo, prefab w scenie i ponowne wykonanie; weryfikacja rzeczywistego importu pozostaje otwarta.
