@@ -1,7 +1,3 @@
-# ADR-0001: kanoniczny właściciel komponentu
+# ADR-0001: jeden pakiet UPM
 
-Status: proposed
-
-Decyzja: repozytorium przechowuje oryginalny kod oraz aktualne publiczne kontrakty. Repozytoria manuskryptowe odwołują się do niego przez wersjonowane zależności.
-
-Konsekwencje: brak dublowania kodu, konieczność kontroli kompatybilności i niezmiennych wydań.
+Decyzja: MatPom Assets jest niezależnym pakietem przygotowania modeli. Konsumenci instalują go przez przypięty Git SHA. Nie kopiują kodu lub zasobów między repozytoriami. Biblioteka nie ingeruje w źródła i nie publikuje wyników.

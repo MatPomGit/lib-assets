@@ -1,5 +1,9 @@
 # Instalacja
 
-Uzupełnij **po** wdrożeniu konkretnego stosu technologicznego. Opisz wymagania systemu, instrukcję środowiska izolowanego, sposób użycia stabilnego wydania i sprawdzenie checksum.
-Przykłady mają używać przypiętej wersji, tagu lub SHA, nie przypadkowego HEAD.
-Zależności nie są instalowane automatycznie podczas walidacji szablonu.
+Unity Editor 6.7. W projekcie konsumenta dodaj przez Package Manager Git URL przypięty do SHA:
+
+```text
+https://github.com/MatPomGit/lib-assets.git?path=/Packages/com.matpom.assets#<pełny SHA>
+```
+
+Pakiet nie wymaga Recordera, URP ani Timeline; pozostaje edytorowy. Zachowaj manifest.json i packages-lock.json projektu. Zweryfikuj import i konsolę; uruchom Tools > Assets. Nie ma jeszcze stabilnego wydania. [Obsługa](runbook.md).

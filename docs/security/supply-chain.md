@@ -1,9 +1,3 @@
-# Bezpieczeństwo łańcucha dostaw
+# Łańcuch dostaw
 
-**Stan: NOT_CONFIGURED.** Nie istnieje gotowy pakiet ani realny rejestr zależności.
-
-Po wyborze ekosystemu dokumentuj wszystkie zależności bezpośrednie i przechodnie, ich źródła, licencje, wersje, artefakty i uzasadnione wyjątki. Użyj lockfile i weryfikacji integralności adekwatnej do npm, Maven, NuGet, Pythona, Unity UPM lub OCI. Jeżeli transitive lock jest niemożliwy, opisz ograniczenie.
-
-Przed wydaniem sprawdź prawdziwe wyniki skanu podatności i licencji, pochodzenie materiałów, integralność i hash artefaktu, uprawnienia registry i clean install. Sekrety publikacyjne nigdy nie mogą trafiać do niezaufanych PR.
-
-Powiązania: [zależności](../dependencies.md), [ADR](../adr/0003-supply-chain.md), [wydania](../releases.md).
+Brak dodatkowych zależności UPM; wymagany Unity Editor 6000.7 z odrębnymi warunkami licencyjnymi. Projekt odbiorcy przypina SHA pakietu i zachowuje lockfile. Brak automatycznego pobierania zasobów. Audyt licencji/podatności, czysty import i testy Unity wymagają osobnego dowodu. CI nie potrzebuje sekretów Unity; brak automatycznej publikacji.
