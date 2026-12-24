@@ -1,53 +1,55 @@
 # ROADMAP
 
-Zakres: pierwsze stabilne wydanie. Zadania i błędy: GitHub Issues; grupy wydań: Milestones. Nie twórz BACKLOG.md ani TODO.md. SemVer jest niezależny od dojrzałości.
+Plan pierwszego stabilnego wydania, 2026-12-24. Stan źródła: UPM 0.2.0, Unity 6000.7.1f1. Właściciel adaptacji i inwentarza neutralnych modeli 3D; wrapper prefab i raport bez modyfikacji oryginału. Materiały tworzy lib-materials, Avatar kwalifikuje lib-characters.
 
-Zaznacz `[x]` wyłącznie po potwierdzeniu kryterium, dodając na końcu ` | evidence: https://github.com/OWNER/REPO/pull/123` (również issue, commit lub actions/runs). Dowód musi potwierdzać kryterium; sam link nie jest dowodem. Cofnij zaznaczenie, jeśli dowód utracił ważność. Szablon nie jest dowodem działania pakietu.
+Potwierdzono 6/6 testów EditMode w konsumenckim CI Studio na Linux/llvmpipe; wskazany pin 4cab93e jest równy main. Odbiór Windows/GPU nie jest potwierdzony. Nie oznacza to wydania.
 
-`python scripts/roadmap_progress.py` oblicza postęp jako udział spełnionych kryteriów oraz najwyższy kolejny w pełni ukończony etap od M0. Jest to miara realizacji kryteriów, nie nakładu pracy ani jakości. M8 oznacza utrzymanie po M7; dalsze wydania planuj w Issues/Milestones.
+Kryteria realizuj w kolejności; zadania w Issues, wydania w Milestones. Oznacz [x] wyłącznie po potwierdzeniu i podaj dowód. Postęp: `python scripts/roadmap_progress.py` mierzy udział spełnionych kryteriów, nie nakład ani jakość. [Wspólny plan Studio](https://github.com/MatPomGit/unity-studio/blob/main/ROADMAP.md). Bez duplikowania API ani zbędnych zależności.
 
 ## M0 Koncepcja
 
-- [ ] M0.1 Uzgodniono cel, odbiorców i zakres
-- [ ] M0.2 Uzgodniono kryteria akceptacji MVP
+- [x] M0.1 Cel, odbiorca i granice pakietu opisane w README i architekturze. | evidence: https://github.com/MatPomGit/lib-assets/commit/4cab93ee2dfab9cf1e88a395de0d956f2dff4625
+- [ ] M0.2 Zatwierdź kryteria MVP: legalne OBJ/FBX, powtarzalne wrappery prefabów neutralnych rekwizytów, orientacyjny raport i ochrona źródła.
 
 ## M1 Architektura
 
-- [ ] M1.1 Walidacja struktury przechodzi
-- [ ] M1.2 Uzgodniono rzeczywiste interfejsy i zależności
+- [x] M1.1 Bramki statyczne scaffold, budżety dokumentacji i regresje Pythona ukończone na bazowym SHA. | evidence: https://github.com/MatPomGit/lib-assets/actions/runs/51223421076
+- [ ] M1.2 Utrzymaj ModelIntake, jeden raport schema 1 i klasyfikację orientacyjną; zaakceptuj jawne jednostki, osie i źródłowy GUID.
 
 ## M2 MVP
 
-- [ ] M2.1 Działa minimalny przepływ użytkownika
-- [ ] M2.2 Test dymny rzeczywistego MVP przechodzi
+- [ ] M2.1 Na Windows przygotuj neutralny OBJ oraz legalny FBX z kilkoma rendererami. Porównaj skale, bounds, materiały i hashe źródeł.
+- [ ] M2.2 Powtórzenie nie nadpisuje danych. Częściowy/niespójny wynik: IOException. Model bez rendererów: InvalidDataException przed utworzeniem prefabu/raportu. Brak materiału: warning i licznik. Każdy przypadek osobno regresyjnie.
 
 ## M3 Implementacja
 
-- [ ] M3.1 Zaimplementowano funkcje zakresu wydania
-- [ ] M3.2 Testy jednostkowe i przypadki brzegowe przechodzą
+- [x] M3.1 Bazowy zestaw 6 testów Unity EditMode przechodzi w konsumenckim CI na Linux/llvmpipe. | evidence: https://github.com/MatPomGit/unity-studio/actions/runs/51492852111
+- [ ] M3.2 Rozwiń kontrolowany profil oceny skali, pivotu, osi, nazw, LOD i brakujących materiałów; propozycje tylko w kopii/wrapperze. Zdefiniuj jawne przypadki REVIEW, np. niejednoznaczna skala lub prawa; obecny model bez rendererów jest odrzucany.
+- [ ] M3.3 Najpierw istniejący przegląd PrepareInbox/Selection. `triangleIndices / 3` oznacza trójkąty unikalnych siatek, nie liczbę renderowanych trójkątów. W razie potrzeby dodaj proste miniatury i opt-in w panelu Studio.
 
 ## M4 Walidacja
 
-- [ ] M4.1 Testy integracyjne i regresyjne na platformach docelowych przechodzą
-- [ ] M4.2 Zweryfikowano bezpieczeństwo, licencje i zależności
+- [ ] M4.1 Zweryfikuj ≥5 legalnych/własnych assetów w Studio. Porównaj źródło i wrapper, źródłowe bytes/.meta lub dependency hash przed/po, jawne jednostki, bounds oraz referencje.
+- [ ] M4.2 Ustal integralność `intake.json`: raport generowany, nie ręcznie edytowany; reuse ma wykrywać zmianę istotnych pól raportu, nie tylko schema/GUID/hash/prefab. Sprawdź nieprawidłową skalę, LOD, duplikaty oraz licencje.
+- [ ] M4.3 Sprawdź zależności przechodnie, licencje, prawa do dystrybucji i pochodzenie zasobów; lokalne prawo użycia przed importem. Zachowaj dane prywatne lokalnie.
 
 ## M5 Użyteczność
 
-- [ ] M5.1 Instalacja i przykład działają w czystym środowisku
-- [ ] M5.2 Dokumentacja odpowiada rzeczywistemu API lub interfejsowi
+- [ ] M5.1 Użyj istniejącego PrepareInbox/Selection i prefab w neutralnej scenie bez edycji kodu. Dopiero po odbiorze MVP dodaj prostą akceptację propozycji, jeśli naprawdę potrzebna.
+- [ ] M5.2 Udokumentuj odrzucone źródła i zaplanowane przypadki REVIEW wraz z ręczną korektą; nie przedstawiaj REVIEW jako istniejącego zapisywanego stanu dla modelu bez rendererów. Brak automatycznej publikacji assetów.
 
 ## M6 Stabilizacja
 
-- [ ] M6.1 Zweryfikowano kontrakt, SemVer i migracje
-- [ ] M6.2 Bramki wydania oraz niezależny review zakończone
+- [ ] M6.1 Czysta instalacja kandydata na dokładnym pinie w Studio; pełne adekwatne regresje, publiczne API, SemVer, migracja i kompatybilność od aktualnego pinu. Bez zmian historycznych snapshotów.
+- [ ] M6.2 Zamknij rzeczywiste regresje, przeprowadź niezależny review exact HEAD, audyt przechodnich zależności/licencji i przygotuj hash identyfikowalnego artefaktu przed wydaniem.
 
 ## M7 Wydanie stabilne
 
-- [ ] M7.1 Autoryzowane stabilne wydanie z identyfikowalnym artefaktem jest dostępne
-- [ ] M7.2 Instalacja wydanego artefaktu i test odbiorcy przechodzą
+- [ ] M7.1 Po osobnej autoryzacji stabilny artefakt jest faktycznie dostępny z identyfikatorem i zweryfikowaną sumą kontrolną.
+- [ ] M7.2 Czysta instalacja pakietu i odbiór docelowej sceny Studio po przypięciu nowej wersji przechodzą.
 
-## Najbliższe prace
+## Kierunek po MVP
 
-M2–M3: odbiór importu Unity 6.7, test neutralnego modelu OBJ i kontrola niezmienionych źródeł. M4–M5: import FBX, test odbiorcy unity-studio, audyt licencji. M6–M7: niezależny review, dopiero potem autoryzowane wydanie. Testy Unity oczekują na wykonanie; brak dowodów nie oznacza realizacji kryteriów.
+Po pomiarze wydajności rozważ prostą kontrolę rozmiaru tekstur i budżetów siatki oraz ręcznie zgłoszone warianty LOD. Bez automatycznej destrukcyjnej konwersji i bez logiki zachowań.
 
-Odbiór przykładu: Prepare Demo, prefab w scenie i ponowne wykonanie; weryfikacja rzeczywistego importu pozostaje otwarta.
+Publikacja tylko po odbiorze M6, prawach do dystrybucji i zgodzie właściciela.
