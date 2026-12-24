@@ -11,7 +11,7 @@ Windows (PowerShell, dostosuj ścieżki):
 if ($LASTEXITCODE -ne 0) { throw "Model intake failed" }
 ```
 
-Odbiór: czysty import pakietu, EditMode, neutralny model OBJ, dwa wywołania (pierwsze tworzy, drugie pomija), weryfikacja niezmienionego źródła; zniekształcenie raportu blokuje nadpisanie. Odbiór docelowej sceny konsumenta osobno. Unity NOT_RUN.
+Odbiór: czysty import pakietu, EditMode, neutralny model OBJ, dwa wywołania (pierwsze tworzy, drugie pomija), weryfikacja niezmienionego źródła; niespójność sprawdzanych identyfikatorów i hashy raportu blokuje nadpisanie; szerszą integralność pól rozlicza ROADMAP. Odbiór docelowej sceny konsumenta osobno. Odbiór Windows/GPU: NOT_RUN (bazowe testy Linux: PASS, docs/testing.md).
 
 Wycofanie: przypnij wcześniejszy SHA w manifest projektu, nie kasując zasobów automatycznie. Wydanie wymaga oddzielnej zgody.
 

@@ -6,6 +6,6 @@ Tools > Assets > Prepare Selection / Prepare Inbox. Narzędzie wykrywa ModelImpo
 
 [Standard zasobów](docs/models.md) · [Instalacja](docs/installation.md) · [Obsługa](docs/runbook.md) · [API](docs/contracts.md) · [Roadmapa](ROADMAP.md).
 
-Walidacja repozytorium: `python scripts/validate_repository.py --phase scaffold` i `python -m unittest discover -s tests -v`. Pakiet: `Packages/com.matpom.assets`. Import i C# EditMode w Unity 6.7 wymagają odbioru. Brak wydania i publikacji.
+Walidacja repozytorium: `python scripts/validate_repository.py --phase scaffold` i `python -m unittest discover -s tests -v`. Pakiet: `Packages/com.matpom.assets`. Bazowy test konsumenta: 6/6 EditMode PASS na Unity 6000.7.1f1 (Linux/llvmpipe). Docelowy Windows/GPU i odbiór wydania: NOT_RUN. [Dowód](https://github.com/MatPomGit/unity-studio/actions/runs/51492852111). Brak wydania i publikacji.
 
 **Gotowy przykład:** Tools > Assets > Prepare Demo generuje własny neutralny model OBJ i prefab podglądu; można przypisać dowolny materiał URP Lit. Powtórzenie nie nadpisuje źródeł. Szczegóły: [obsługa](docs/runbook.md).

@@ -4,12 +4,12 @@ Plan pierwszego stabilnego wydania, 2026-12-24. Stan źródła: UPM 0.2.0, Unity
 
 Potwierdzono 6/6 testów EditMode w konsumenckim CI Studio na Linux/llvmpipe; wskazany pin 4cab93e jest równy main. Odbiór Windows/GPU nie jest potwierdzony. Nie oznacza to wydania.
 
-Kryteria realizuj w kolejności; zadania w Issues, wydania w Milestones. Oznacz [x] wyłącznie po potwierdzeniu i podaj dowód. Postęp: `python scripts/roadmap_progress.py`. [Wspólny plan Studio](https://github.com/MatPomGit/unity-studio/blob/main/ROADMAP.md). Bez duplikowania API ani zbędnych zależności.
+Kryteria realizuj w kolejności; zadania w Issues, wydania w Milestones. Oznacz [x] wyłącznie po potwierdzeniu i podaj dowód. Postęp: `python scripts/roadmap_progress.py` mierzy udział spełnionych kryteriów, nie nakład ani jakość. [Wspólny plan Studio](https://github.com/MatPomGit/unity-studio/blob/main/ROADMAP.md). Bez duplikowania API ani zbędnych zależności.
 
 ## M0 Koncepcja
 
 - [x] M0.1 Cel, odbiorca i granice pakietu opisane w README i architekturze. | evidence: https://github.com/MatPomGit/lib-assets/commit/4cab93ee2dfab9cf1e88a395de0d956f2dff4625
-- [ ] M0.2 MVP: import legalnych OBJ/FBX, powtarzalne przygotowanie prefabów budynków, dekoracji i neutralnych rekwizytów; wykrycie niejednoznacznych źródeł.
+- [ ] M0.2 Zatwierdź kryteria MVP: legalne OBJ/FBX, powtarzalne wrappery prefabów neutralnych rekwizytów, orientacyjny raport i ochrona źródła.
 
 ## M1 Architektura
 
@@ -19,33 +19,33 @@ Kryteria realizuj w kolejności; zadania w Issues, wydania w Milestones. Oznacz 
 ## M2 MVP
 
 - [ ] M2.1 Na Windows przygotuj neutralny OBJ oraz legalny FBX z kilkoma rendererami. Porównaj skale, bounds, materiały i hashe źródeł.
-- [ ] M2.2 Powtórzenie nie nadpisuje danych; częściowy wynik, pusty model i brak materiału mają jednoznaczny raport.
+- [ ] M2.2 Powtórzenie nie nadpisuje danych. Częściowy/niespójny wynik: IOException. Model bez rendererów: InvalidDataException przed utworzeniem prefabu/raportu. Brak materiału: warning i licznik. Każdy przypadek osobno regresyjnie.
 
 ## M3 Implementacja
 
 - [x] M3.1 Bazowy zestaw 6 testów Unity EditMode przechodzi w konsumenckim CI na Linux/llvmpipe. | evidence: https://github.com/MatPomGit/unity-studio/actions/runs/51492852111
-- [ ] M3.2 Rozwiń kontrolowany profil importu artystycznego: skala do metrów, pivot, osie, nazwy, LOD i brakujące materiały. Propozycje zatwierdzaj tylko w kopii/wrapperze.
-- [ ] M3.3 Dodaj zbiorczy przegląd assetów z miniaturami, liczbą trójkątów i kolejnymi krokami; nie zgaduj rigów ani właściwości obiektu.
+- [ ] M3.2 Rozwiń kontrolowany profil oceny skali, pivotu, osi, nazw, LOD i brakujących materiałów; propozycje tylko w kopii/wrapperze. Zdefiniuj jawne przypadki REVIEW, np. niejednoznaczna skala lub prawa; obecny model bez rendererów jest odrzucany.
+- [ ] M3.3 Najpierw istniejący przegląd PrepareInbox/Selection. `triangleIndices / 3` oznacza trójkąty unikalnych siatek, nie liczbę renderowanych trójkątów. W razie potrzeby dodaj proste miniatury i opt-in w panelu Studio.
 
 ## M4 Walidacja
 
-- [ ] M4.1 W Studio zweryfikuj reprezentatywny zestaw co najmniej 5 własnych lub licencjonowanych assetów; porównaj źródło/wrapper i brak utraty referencji.
-- [ ] M4.2 Sprawdź nieprawidłowe skale, niekompletne LOD, duplikaty oraz raport licencji; źródłowe modele i tekstury pozostają nietknięte.
-- [ ] M4.3 Sprawdź zależności, licencje i pochodzenie zasobów. Zachowaj dane prywatne lokalnie.
+- [ ] M4.1 Zweryfikuj ≥5 legalnych/własnych assetów w Studio. Porównaj źródło i wrapper, źródłowe bytes/.meta lub dependency hash przed/po, jawne jednostki, bounds oraz referencje.
+- [ ] M4.2 Ustal integralność `intake.json`: raport generowany, nie ręcznie edytowany; reuse ma wykrywać zmianę istotnych pól raportu, nie tylko schema/GUID/hash/prefab. Sprawdź nieprawidłową skalę, LOD, duplikaty oraz licencje.
+- [ ] M4.3 Sprawdź zależności przechodnie, licencje, prawa do dystrybucji i pochodzenie zasobów; lokalne prawo użycia przed importem. Zachowaj dane prywatne lokalnie.
 
 ## M5 Użyteczność
 
-- [ ] M5.1 Przeciągnij zasób do Inbox, przyjmij lub odrzuć propozycję i użyj prefabu w neutralnej scenie bez ręcznej edycji kodu.
-- [ ] M5.2 Zapisz jednoznaczne powody REVIEW i instrukcję ręcznej korekty; brak automatycznego publikowania importowanych assetów.
+- [ ] M5.1 Użyj istniejącego PrepareInbox/Selection i prefab w neutralnej scenie bez edycji kodu. Dopiero po odbiorze MVP dodaj prostą akceptację propozycji, jeśli naprawdę potrzebna.
+- [ ] M5.2 Udokumentuj odrzucone źródła i zaplanowane przypadki REVIEW wraz z ręczną korektą; nie przedstawiaj REVIEW jako istniejącego zapisywanego stanu dla modelu bez rendererów. Brak automatycznej publikacji assetów.
 
 ## M6 Stabilizacja
 
-- [ ] M6.1 Sprawdź stabilność publicznego API, SemVer, migrację danych i kompatybilność przypiętego konsumenta; bez zmian historycznych snapshotów.
-- [ ] M6.2 Zamknij rzeczywiste regresje, przeprowadź niezależny review i potwierdź dokładny HEAD.
+- [ ] M6.1 Czysta instalacja kandydata na dokładnym pinie w Studio; pełne adekwatne regresje, publiczne API, SemVer, migracja i kompatybilność od aktualnego pinu. Bez zmian historycznych snapshotów.
+- [ ] M6.2 Zamknij rzeczywiste regresje, przeprowadź niezależny review exact HEAD, audyt przechodnich zależności/licencji i przygotuj hash identyfikowalnego artefaktu przed wydaniem.
 
 ## M7 Wydanie stabilne
 
-- [ ] M7.1 Po osobnej autoryzacji przygotuj wersję stabilną z identyfikowalnym artefaktem i sumą kontrolną.
+- [ ] M7.1 Po osobnej autoryzacji stabilny artefakt jest faktycznie dostępny z identyfikatorem i zweryfikowaną sumą kontrolną.
 - [ ] M7.2 Czysta instalacja pakietu i odbiór docelowej sceny Studio po przypięciu nowej wersji przechodzą.
 
 ## Kierunek po MVP
